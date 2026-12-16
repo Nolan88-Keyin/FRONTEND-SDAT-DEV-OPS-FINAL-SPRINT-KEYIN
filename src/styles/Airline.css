@@ -1,0 +1,75 @@
+.airline-container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #f5f7fa;
+    border-radius: 8px;
+}
+
+.airline-container h1 {
+    color: #23476b;
+    text-align: center;
+}
+
+.airline-container h2 {
+    color: #23476b;
+    margin-top: 25px;
+}
+
+.airline-container form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.airline-container input {
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.airline-container button {
+    background-color: #23476b;
+    color: white;
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.airline-container button:hover {
+    background-color: #35658f;
+}
+
+.airline-search {
+    margin-bottom: 20px;
+}
+
+.airline-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.airline-table th {
+    background-color: #23476b;
+    color: white;
+    padding: 12px;
+}
+
+.airline-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+.airline-table td button {
+    background-color: #b83b3b;
+}
+
+.airline-table td button:hover {
+    background-color: #922d2d;
+}
