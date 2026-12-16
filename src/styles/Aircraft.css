@@ -1,0 +1,57 @@
+.aircraft-container {
+    padding: 20px;
+    margin: 20px;
+}
+
+.aircraft-container h2 {
+    color: #243b55;
+}
+
+.aircraft-container input {
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.aircraft-container button {
+    padding: 10px 15px;
+    margin: 5px;
+    background-color: #243b55;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.aircraft-container button:hover {
+    background-color: #365675;
+}
+
+.aircraft-search {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.aircraft-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.aircraft-container th,
+.aircraft-container td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.aircraft-container th {
+    background-color: #243b55;
+    color: white;
+}
+
+.aircraft-container td {
+    color: #333;
+    background-color: white;
+}
