@@ -3,6 +3,7 @@ import AirlineManagement from '../components/AirlineManagement';
 import AircraftManagement from '../components/AircraftManagement';
 import AirportManagement from '../components/AirportManagement';
 import GateManagement from '../components/GateManagement';
+import FlightManagement from '../components/FlightManagement';
 import '../styles/Admin.css';
 
 const sections = [
@@ -10,6 +11,7 @@ const sections = [
     { id: 'aircraft', label: 'Aircraft', component: AircraftManagement },
     { id: 'airports', label: 'Airports', component: AirportManagement },
     { id: 'gates', label: 'Gates', component: GateManagement },
+    { id: 'flights', label: 'Flights', component: FlightManagement },
 ];
 
 export default function Admin() {
