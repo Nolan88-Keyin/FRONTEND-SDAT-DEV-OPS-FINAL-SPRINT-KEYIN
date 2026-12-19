@@ -15,7 +15,7 @@ function App() {
             <main>
                 <Routes>
                     <Route path="/" element={<Home />} />
-                    <Route path="/flights" element={<Flights />} />
+                    <Route path="/flighttracker" element={<Flights />} />
                     <Route path="/admin" element={<Admin />} />
                     <Route path="*" element={<p>Page not found.</p>} />
                 </Routes>
