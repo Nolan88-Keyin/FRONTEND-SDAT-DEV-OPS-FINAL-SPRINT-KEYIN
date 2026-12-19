@@ -78,6 +78,10 @@
     color: #243b55;
 }
 
+.management td button + button {
+    margin-left: 8px;
+}
+
 .management th {
     color: white;
     background: #243b55;

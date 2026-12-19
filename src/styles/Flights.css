@@ -37,3 +37,30 @@
     color: white;
     cursor: pointer;
 }
+
+.flights button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.flights-table {
+    margin-top: 16px;
+    overflow-x: auto;
+}
+
+.flights table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.flights th, .flights td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+.flights th {
+    background: #243b55;
+    color: white;
+}

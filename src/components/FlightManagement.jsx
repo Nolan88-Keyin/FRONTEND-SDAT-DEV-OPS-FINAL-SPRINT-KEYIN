@@ -1,16 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { fetchCollection } from '../utils/fetchCollection.js';
+import { fetchFlights } from '../utils/fetchFlights.js';
 import '../styles/Management.css';
 
 const endpoint = '/flights';
-
-async function fetchFlights(signal) {
-    const response = await fetch(endpoint, { signal });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    if (!Array.isArray(data)) throw new Error('Invalid flights response');
-    return data;
-}
 
 export default function FlightManagement() {
     const [flights, setFlights] = useState([]);
@@ -32,6 +25,7 @@ export default function FlightManagement() {
     const [message, setMessage] = useState('');
     const [loadError, setLoadError] = useState('');
     const [saveError, setSaveError] = useState('');
+    const [editing, setEditing] = useState(null);
     const dialog = useRef(null);
 
     useEffect(() => {
@@ -70,16 +64,17 @@ export default function FlightManagement() {
         setRefresh(value => value + 1);
     }
 
-    function openDialog() {
-        setFlightNumber('');
-        setDepartureTime('');
-        setArrivalTime('');
-        setStatus('SCHEDULED');
-        setDepartureAirportId('');
-        setArrivalAirportId('');
-        setAircraftId('');
-        setDepartureGateId('');
-        setArrivalGateId('');
+    function openDialog(flight = null) {
+        setEditing(flight);
+        setFlightNumber(flight?.flightNumber ?? '');
+        setDepartureTime(flight?.departureTime ?? '');
+        setArrivalTime(flight?.arrivalTime ?? '');
+        setStatus(flight?.status ?? 'SCHEDULED');
+        setDepartureAirportId(flight?.departureAirport?.id == null ? '' : String(flight.departureAirport.id));
+        setArrivalAirportId(flight?.arrivalAirport?.id == null ? '' : String(flight.arrivalAirport.id));
+        setAircraftId(flight?.aircraft?.id == null ? '' : String(flight.aircraft.id));
+        setDepartureGateId(flight?.departureGate?.id == null ? '' : String(flight.departureGate.id));
+        setArrivalGateId(flight?.arrivalGate?.id == null ? '' : String(flight.arrivalGate.id));
         setSaveError('');
         dialog.current.showModal();
     }
@@ -111,17 +106,17 @@ export default function FlightManagement() {
         setBusy(true);
         setSaveError('');
         try {
-            const response = await fetch(endpoint, {
-                method: 'POST',
+            const response = await fetch(editing ? `${endpoint}/${encodeURIComponent(editing.id)}` : endpoint, {
+                method: editing ? 'PUT' : 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(flight),
             });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             dialog.current?.close();
-            setMessage('Flight added successfully.');
+            setMessage(`Flight ${editing ? 'updated' : 'added'} successfully.`);
             reload();
         } catch (error) {
-            setSaveError(`Unable to add flight. ${error.message}`);
+            setSaveError(`Unable to ${editing ? 'update' : 'add'} flight. ${error.message}`);
         } finally {
             setBusy(false);
         }
@@ -150,7 +145,7 @@ export default function FlightManagement() {
             <h2>Flight Management</h2>
             <div className="management-heading">
                 <h3>All Flights</h3>
-                <button type="button" disabled={busy || loading || !!loadError} onClick={openDialog}>Add Flight</button>
+                <button type="button" disabled={busy || loading || !!loadError} onClick={() => openDialog()}>Add Flight</button>
             </div>
             <dialog
                 ref={dialog}
@@ -158,7 +153,7 @@ export default function FlightManagement() {
                 aria-labelledby="add-flight-title"
                 onCancel={event => { if (busy) event.preventDefault(); }}
             >
-                <h2 id="add-flight-title">Add Flight</h2>
+                <h2 id="add-flight-title">{editing ? 'Edit' : 'Add'} Flight</h2>
                 <form onSubmit={handleSubmit}>
                     <label>
                         Flight Number
@@ -166,11 +161,11 @@ export default function FlightManagement() {
                     </label>
                     <label>
                         Departure Time
-                        <input type="datetime-local" value={departureTime} onChange={event => setDepartureTime(event.target.value)} required />
+                        <input type="datetime-local" step="1" value={departureTime} onChange={event => setDepartureTime(event.target.value)} required />
                     </label>
                     <label>
                         Arrival Time
-                        <input type="datetime-local" value={arrivalTime} onChange={event => setArrivalTime(event.target.value)} required />
+                        <input type="datetime-local" step="1" value={arrivalTime} onChange={event => setArrivalTime(event.target.value)} required />
                     </label>
                     <label>
                         Status
@@ -213,7 +208,7 @@ export default function FlightManagement() {
                     </label>
                     {saveError && <p role="alert">{saveError}</p>}
                     <div className="dialog-actions">
-                        <button type="submit" disabled={busy}>{busy ? 'Adding...' : 'Add Flight'}</button>
+                        <button type="submit" disabled={busy}>{busy ? 'Saving...' : editing ? 'Save Changes' : 'Add Flight'}</button>
                         <button type="button" disabled={busy} onClick={() => dialog.current.close()}>Cancel</button>
                     </div>
                 </form>
@@ -245,6 +240,7 @@ export default function FlightManagement() {
                                         <button type="button" className="delete-button" disabled={busy} onClick={() => remove(flight.id)} aria-label={`Delete Flight ${flight.id}`}>
                                             Delete
                                         </button>
+                                        <button type="button" disabled={busy || !!loadError} onClick={() => openDialog(flight)} aria-label={`Edit Flight ${flight.id}`}>...</button>
                                     </td>
                                 </tr>
                             ))}

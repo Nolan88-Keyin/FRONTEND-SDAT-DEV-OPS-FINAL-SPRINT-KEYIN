@@ -6,7 +6,7 @@ export default function Header() {
             <h1>Airport Management System</h1>
             <nav aria-label="Main navigation">
                 <Link to="/">Home</Link>
-                <Link to="/flights">Flights</Link>
+                <Link to="/flighttracker">Flights</Link>
                 <Link to="/admin">Admin</Link>
             </nav>
         </header>
