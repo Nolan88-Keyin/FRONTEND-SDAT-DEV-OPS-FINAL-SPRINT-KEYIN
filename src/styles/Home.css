@@ -1,0 +1,38 @@
+.home {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 32px 25px;
+    border-radius: 8px;
+    background: #f5f7fa;
+    color: #243b55;
+    text-align: left;
+}
+
+.home h2 {
+    color: #243b55;
+    margin-bottom: 12px;
+}
+
+.home-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.home-links a {
+    display: grid;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid #d5dce3;
+    border-radius: 6px;
+    background: white;
+    color: #243b55;
+    text-decoration: none;
+}
+
+.home-links a:hover,
+.home-links a:focus-visible {
+    border-color: #243b55;
+    text-decoration: underline;
+}
