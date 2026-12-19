@@ -16,6 +16,7 @@ export default function GateManagement() {
     const [message, setMessage] = useState('');
     const [loadError, setLoadError] = useState('');
     const [saveError, setSaveError] = useState('');
+    const [editing, setEditing] = useState(null);
     const dialog = useRef(null);
 
     useEffect(() => {
@@ -44,11 +45,12 @@ export default function GateManagement() {
         setRefresh(value => value + 1);
     }
 
-    function openDialog() {
-        setGateNumber('');
-        setTerminal('');
-        setStatus('');
-        setAirportId('');
+    function openDialog(gate = null) {
+        setEditing(gate);
+        setGateNumber(gate?.gateNumber ?? '');
+        setTerminal(gate?.terminal ?? '');
+        setStatus(gate?.status ?? '');
+        setAirportId(gate?.airportId == null ? '' : String(gate.airportId));
         setSaveError('');
         dialog.current.showModal();
     }
@@ -64,17 +66,17 @@ export default function GateManagement() {
         }
         setBusy(true);
         try {
-            const response = await fetch(endpoint, {
-                method: 'POST',
+            const response = await fetch(editing ? `${endpoint}/${encodeURIComponent(editing.id)}` : endpoint, {
+                method: editing ? 'PUT' : 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(gate),
             });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             dialog.current?.close();
-            setMessage('Gate added successfully.');
+            setMessage(`Gate ${editing ? 'updated' : 'added'} successfully.`);
             reload();
         } catch (error) {
-            setSaveError(`Unable to add gate. ${error.message}`);
+            setSaveError(`Unable to ${editing ? 'update' : 'add'} gate. ${error.message}`);
         } finally {
             setBusy(false);
         }
@@ -100,7 +102,7 @@ export default function GateManagement() {
             <h2>Gate Management</h2>
             <div className="management-heading">
                 <h3>All Gates</h3>
-                <button type="button" disabled={busy} onClick={openDialog}>Add Gate</button>
+                <button type="button" disabled={busy} onClick={() => openDialog()}>Add Gate</button>
             </div>
             <dialog
                 ref={dialog}
@@ -108,7 +110,7 @@ export default function GateManagement() {
                 aria-labelledby="add-gate-title"
                 onCancel={event => { if (busy) event.preventDefault(); }}
             >
-                <h2 id="add-gate-title">Add Gate</h2>
+                <h2 id="add-gate-title">{editing ? 'Edit' : 'Add'} Gate</h2>
                 <form onSubmit={handleSubmit}>
                     <label>
                         Gate Number
@@ -133,7 +135,7 @@ export default function GateManagement() {
                     </label>
                     {saveError && <p role="alert">{saveError}</p>}
                     <div className="dialog-actions">
-                        <button disabled={busy} type="submit">{busy ? 'Adding...' : 'Add Gate'}</button>
+                        <button disabled={busy} type="submit">{busy ? 'Saving...' : editing ? 'Save Changes' : 'Add Gate'}</button>
                         <button type="button" disabled={busy} onClick={() => dialog.current.close()}>Cancel</button>
                     </div>
                 </form>
@@ -167,6 +169,7 @@ export default function GateManagement() {
                                         <button type="button" className="delete-button" disabled={busy} onClick={() => remove(gate.id)} aria-label={`Delete Gate ${gate.id}`}>
                                             Delete
                                         </button>
+                                        <button type="button" disabled={busy} onClick={() => openDialog(gate)} aria-label={`Edit Gate ${gate.id}`}>...</button>
                                     </td>
                                 </tr>
                             ))}

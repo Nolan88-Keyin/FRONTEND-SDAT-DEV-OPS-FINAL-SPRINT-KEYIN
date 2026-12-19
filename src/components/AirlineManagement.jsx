@@ -9,6 +9,7 @@ function AirlineManagement() {
     const [message, setMessage] = useState("");
     const [saveError, setSaveError] = useState("");
     const [isSaving, setIsSaving] = useState(false);
+    const [editing, setEditing] = useState(null);
     const dialog = useRef(null);
 
     const apiUrl = "/airlines";
@@ -29,9 +30,10 @@ function AirlineManagement() {
     }, []);
 
     // Adds a new airline
-    const openDialog = () => {
-        setName("");
-        setAirlineCode("");
+    const openDialog = (airline = null) => {
+        setEditing(airline);
+        setName(airline?.name ?? "");
+        setAirlineCode(airline?.airlineCode ?? "");
         setSaveError("");
         dialog.current.showModal();
     };
@@ -52,17 +54,17 @@ function AirlineManagement() {
         setSaveError("");
         setIsSaving(true);
         try {
-            const response = await fetch(apiUrl, {
-                method: "POST",
+            const response = await fetch(editing ? `${apiUrl}/${encodeURIComponent(editing.id)}` : apiUrl, {
+                method: editing ? "PUT" : "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(newAirline)
             });
-            if (!response.ok) throw new Error();
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
             dialog.current?.close();
-            setMessage("Airline added successfully");
+            setMessage(`Airline ${editing ? "updated" : "added"} successfully`);
             getAllAirlines();
-        } catch {
-            setSaveError("Unable to add airline");
+        } catch (error) {
+            setSaveError(`Unable to ${editing ? "update" : "add"} airline. ${error.message}`);
         } finally {
             setIsSaving(false);
         }
@@ -89,7 +91,7 @@ function AirlineManagement() {
             <h2>Airline Management</h2>
             <div className="management-heading">
                 <h3>All Airlines</h3>
-                <button type="button" onClick={openDialog}>Add Airline</button>
+                <button type="button" disabled={isSaving} onClick={() => openDialog()}>Add Airline</button>
             </div>
             <dialog
                 ref={dialog}
@@ -97,7 +99,7 @@ function AirlineManagement() {
                 aria-labelledby="add-airline-title"
                 onCancel={event => { if (isSaving) event.preventDefault(); }}
             >
-                <h2 id="add-airline-title">Add Airline</h2>
+                <h2 id="add-airline-title">{editing ? "Edit" : "Add"} Airline</h2>
                 <form onSubmit={addAirline}>
                     <label>
                         Airline Name
@@ -109,7 +111,7 @@ function AirlineManagement() {
                     </label>
                     {saveError && <p role="alert">{saveError}</p>}
                     <div className="dialog-actions">
-                        <button type="submit" disabled={isSaving}>{isSaving ? "Adding..." : "Add Airline"}</button>
+                        <button type="submit" disabled={isSaving}>{isSaving ? "Saving..." : editing ? "Save Changes" : "Add Airline"}</button>
                         <button type="button" disabled={isSaving} onClick={() => dialog.current.close()}>Cancel</button>
                     </div>
                 </form>
@@ -133,9 +135,10 @@ function AirlineManagement() {
                                 <td>{airline.name}</td>
                                 <td>{airline.airlineCode}</td>
                                 <td>
-                                    <button type="button" className="delete-button" onClick={() => deleteAirline(airline.id)} aria-label={`Delete Airline ${airline.id}`}>
+                                    <button type="button" className="delete-button" disabled={isSaving} onClick={() => deleteAirline(airline.id)} aria-label={`Delete Airline ${airline.id}`}>
                                         Delete
                                     </button>
+                                    <button type="button" disabled={isSaving} onClick={() => openDialog(airline)} aria-label={`Edit Airline ${airline.id}`}>...</button>
                                 </td>
                             </tr>
                         ))}

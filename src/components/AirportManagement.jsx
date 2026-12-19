@@ -16,6 +16,7 @@ export default function AirportManagement() {
     const [message, setMessage] = useState('');
     const [loadError, setLoadError] = useState('');
     const [saveError, setSaveError] = useState('');
+    const [editing, setEditing] = useState(null);
     const dialog = useRef(null);
 
     useEffect(() => {
@@ -44,11 +45,12 @@ export default function AirportManagement() {
         setRefresh(value => value + 1);
     }
 
-    function openDialog() {
-        setName('');
-        setCode('');
-        setCity('');
-        setCountry('');
+    function openDialog(airport = null) {
+        setEditing(airport);
+        setName(airport?.name ?? '');
+        setCode(airport?.code ?? '');
+        setCity(airport?.city ?? '');
+        setCountry(airport?.country ?? '');
         setSaveError('');
         dialog.current.showModal();
     }
@@ -64,17 +66,17 @@ export default function AirportManagement() {
         }
         setBusy(true);
         try {
-            const response = await fetch(endpoint, {
-                method: 'POST',
+            const response = await fetch(editing ? `${endpoint}/${encodeURIComponent(editing.id)}` : endpoint, {
+                method: editing ? 'PUT' : 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(airport),
             });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             dialog.current?.close();
-            setMessage('Airport added successfully.');
+            setMessage(`Airport ${editing ? 'updated' : 'added'} successfully.`);
             reload();
         } catch (error) {
-            setSaveError(`Unable to add airport. ${error.message}`);
+            setSaveError(`Unable to ${editing ? 'update' : 'add'} airport. ${error.message}`);
         } finally {
             setBusy(false);
         }
@@ -100,7 +102,7 @@ export default function AirportManagement() {
             <h2>Airport Management</h2>
             <div className="management-heading">
                 <h3>All Airports</h3>
-                <button type="button" disabled={busy} onClick={openDialog}>Add Airport</button>
+                <button type="button" disabled={busy} onClick={() => openDialog()}>Add Airport</button>
             </div>
             <dialog
                 ref={dialog}
@@ -108,7 +110,7 @@ export default function AirportManagement() {
                 aria-labelledby="add-airport-title"
                 onCancel={event => { if (busy) event.preventDefault(); }}
             >
-                <h2 id="add-airport-title">Add Airport</h2>
+                <h2 id="add-airport-title">{editing ? 'Edit' : 'Add'} Airport</h2>
                 <form onSubmit={handleSubmit}>
                     <label>
                         Airport Name
@@ -128,7 +130,7 @@ export default function AirportManagement() {
                     </label>
                     {saveError && <p role="alert">{saveError}</p>}
                     <div className="dialog-actions">
-                        <button disabled={busy} type="submit">{busy ? 'Adding...' : 'Add Airport'}</button>
+                        <button disabled={busy} type="submit">{busy ? 'Saving...' : editing ? 'Save Changes' : 'Add Airport'}</button>
                         <button type="button" disabled={busy} onClick={() => dialog.current.close()}>Cancel</button>
                     </div>
                 </form>
@@ -160,6 +162,7 @@ export default function AirportManagement() {
                                         <button type="button" className="delete-button" disabled={busy} onClick={() => remove(airport.id)} aria-label={`Delete Airport ${airport.id}`}>
                                             Delete
                                         </button>
+                                        <button type="button" disabled={busy} onClick={() => openDialog(airport)} aria-label={`Edit Airport ${airport.id}`}>...</button>
                                     </td>
                                 </tr>
                             ))}
