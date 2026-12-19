@@ -1,0 +1,39 @@
+.flights {
+    margin: 30px auto;
+    padding: 25px;
+    max-width: 1000px;
+    border-radius: 8px;
+    background: #f5f7fa;
+    color: #243b55;
+    text-align: left;
+}
+
+.flights h2, .flights h3 {
+    color: #243b55;
+}
+
+.flights > label {
+    display: block;
+    margin-top: 20px;
+}
+
+.flights select, .flights button {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.flights fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px 0;
+    border: 1px solid #ccc;
+}
+
+.flights button {
+    margin-top: 10px;
+    background: #243b55;
+    color: white;
+    cursor: pointer;
+}
