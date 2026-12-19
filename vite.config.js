@@ -9,6 +9,7 @@ export default defineConfig({
       '/api': 'http://localhost:8080',
       '/aircraft': 'http://localhost:8080',
       '/airlines': 'http://localhost:8080',
+      '/flights': 'http://localhost:8080',
     },
   },
 })
