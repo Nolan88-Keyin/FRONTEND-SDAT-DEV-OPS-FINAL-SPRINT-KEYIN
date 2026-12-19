@@ -1,16 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { fetchCollection } from '../utils/fetchCollection.js';
+import { fetchFlights } from '../utils/fetchFlights.js';
 import '../styles/Management.css';
 
 const endpoint = '/flights';
-
-async function fetchFlights(signal) {
-    const response = await fetch(endpoint, { signal });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    if (!Array.isArray(data)) throw new Error('Invalid flights response');
-    return data;
-}
 
 export default function FlightManagement() {
     const [flights, setFlights] = useState([]);
