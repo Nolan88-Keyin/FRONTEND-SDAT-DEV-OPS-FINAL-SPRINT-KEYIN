@@ -1,16 +1,7 @@
-# React + Vite
+# Airport Management Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Run `npm install` and `npm run dev`, then open the displayed URL. The home page links to Flights and Admin. The Admin link opens `/admin`, where you can switch between airlines, aircraft, airports and gates to view and delete records. Use the Add button to open a form for a new record. Gate creation requires an existing airport ID.
 
-Currently, two official plugins are available:
+The Flights link opens `/flights`, where an airport and arrivals or departures can be selected. Flight information will be available once the backend provides flight data.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The development server proxies API requests to `http://localhost:8080`. Start the backend separately; it is currently unfinished and may need fixes before it can run. For a production deployment, configure the web server to serve the frontend entry point for client-side routes and proxy `/api`, `/aircraft` and `/airlines` to the backend. The admin page does not provide authentication or authorization.
