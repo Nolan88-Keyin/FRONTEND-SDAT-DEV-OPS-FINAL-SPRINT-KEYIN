@@ -1,21 +1,27 @@
-import Airline from './components/Airline';
-import Aircraft from './components/Aircraft';
+import { Route, Routes } from 'react-router-dom';
+import Admin from './pages/Admin.jsx';
+import Flights from './pages/Flights.jsx';
+import Home from './pages/Home.jsx';
+import Header from './components/Header.jsx';
+import Footer from './components/Footer.jsx';
 import './App.css';
 
 function App() {
-
     return (
         <div className="app">
 
-            <header>
-                <h1>Airport Management System</h1>
-            </header>
+            <Header />
 
             <main>
-                <Airline />
-                <Aircraft />
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/flights" element={<Flights />} />
+                    <Route path="/admin" element={<Admin />} />
+                    <Route path="*" element={<p>Page not found.</p>} />
+                </Routes>
             </main>
 
+            <Footer />
         </div>
     );
 }

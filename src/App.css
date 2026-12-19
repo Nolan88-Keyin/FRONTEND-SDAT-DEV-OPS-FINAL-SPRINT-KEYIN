@@ -182,3 +182,27 @@
     border-right-color: var(--border);
   }
 }
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.app > main {
+  flex: 1;
+}
+
+.site-footer {
+  padding: 20px;
+  border-top: 1px solid var(--border);
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: var(--text-h);
+}
