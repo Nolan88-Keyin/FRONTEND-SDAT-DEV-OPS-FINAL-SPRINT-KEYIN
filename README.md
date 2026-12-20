@@ -4,6 +4,10 @@ A React application for viewing airport arrivals and departures and managing avi
 
 [Backend repository](https://github.com/Nolan88-Keyin/BACKEND-SDAT-DEV-OPS-FINAL-SPRINT-KEYIN)
 
+## Demo video
+
+[Watch the frontend demo](https://drive.google.com/file/d/1eduyYnazVk409tLt1cPdEwmOl177l7X_/view?usp=sharing)
+
 ## Getting started
 
 Start the backend separately on `http://localhost:8080`. Then, from the frontend repository, run:
